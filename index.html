@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year, 2027 — A Quiet Digital Keepsake</title>
+  <meta name="description" content="Open this link to reveal your virtual flowers and read their personalized message." />
+  <meta name="theme-color" content="#FCEEF3" />
+
+  <!-- Social Link Preview Card (Messenger, WhatsApp, iMessage, Instagram, Discord) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jhayvicbugtong.github.io/happynewyear/" />
+  <meta property="og:site_name" content="A Bouquet For You" />
+  <meta property="og:title" content="Someone sent you a bouquet!" />
+  <meta property="og:description" content="Open this link to reveal your virtual flowers and read their personalized message." />
+  <meta property="og:image" content="https://jhayvicbugtong.github.io/happynewyear/assets/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A pastel pink peony rose and baby's breath flower bouquet" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Someone sent you a bouquet!" />
+  <meta name="twitter:description" content="Open this link to reveal your virtual flowers and read their personalized message." />
+  <meta name="twitter:image" content="https://jhayvicbugtong.github.io/happynewyear/assets/og-preview.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Floating Petals Layer -->
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <!-- Main Single-Screen Cute Gift Stage -->
+  <main class="gift-stage">
+    <header class="gift-header">
+      <h1 class="gift-title" id="giftTitle">Happy New Year, 2027</h1>
+      <p class="gift-subtitle" id="giftSubtitle">A quiet bouquet to welcome a gentle, bright year ahead.</p>
+    </header>
+
+    <!-- Centerpiece Interactive Blush Peony Rose & Gypsophila Bouquet -->
+    <section class="bouquet-center" aria-label="Pastel pink peony rose and baby's breath bouquet">
+      <div class="bouquet-glow" aria-hidden="true"></div>
+
+      <div class="whisper-bubble" id="whisperBubble" aria-live="polite" hidden></div>
+
+      <div class="bouquet-holder" id="bouquetHolder">
+        <svg id="giftBouquetSvg" viewBox="0 0 460 520" width="460" height="520" role="img" aria-label="Pastel pink peony roses and blush baby's breath wrapped in frosted calligraphy blush paper with a mauve satin ribbon">
+          <!-- Rendered cleanly by app.js with rich gradients, gypsophila clouds & roses -->
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Bottom-Right Action Dock (Music, Heart & Glowing Envelope Pop-Up) -->
+  <div class="floating-dock" aria-label="Gift actions">
+    <button type="button" class="dock-btn dock-music" id="dockMusicBtn" aria-label="Play background music" aria-pressed="false" title="Play / Pause music">
+      <svg class="music-note-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+
+    <button type="button" class="dock-btn dock-heart" id="dockHeartBtn" aria-label="Send love" aria-pressed="false" title="Send love">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="heart-path" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+    </button>
+
+    <button type="button" class="dock-btn dock-envelope" id="dockEnvelopeBtn" aria-label="Open your letter (1 unread)" aria-controls="letterModal" aria-expanded="false" title="Open your letter">
+      <span class="dock-badge" id="dockBadge">1</span>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+        <path d="M22 6l-10 7L2 6"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Envelope Letter Pop-Up Modal -->
+  <div class="modal-backdrop" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle" hidden>
+    <div class="letter-popup">
+      <button type="button" class="modal-close" id="closeLetterModalBtn" aria-label="Close letter">&times;</button>
+
+      <div class="letter-envelope-flap" aria-hidden="true">
+        <div class="wax-seal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="letter-content">
+        <p class="letter-eyebrow">A Quiet Digital Keepsake</p>
+        <h2 id="letterModalTitle" class="letter-script-title">Happy New Year, 2027</h2>
+
+        <!-- Reading View -->
+        <div class="letter-view" id="letterViewMode">
+          <div class="letter-body-scroll" id="letterMsgDisplay">
+            <p class="letter-opening">Happy New Year, 2027.</p>
+
+            <p>As the final chapter of 2026 closes and the calendar resets, I wanted to leave you with a quiet digital keepsake. A small pause in the noise to remind you of who you are and how far you have come.</p>
+
+            <p>If you take a moment to look back at the past twelve months, I hope you see more than just the days that passed. I hope you see your resilience. I hope you recognize the strength it took to show up on the difficult mornings, the grace you maintained through uncertainty, and the quiet courage it required to keep moving forward even when the path felt unclear. You have grown in ways you may not yet fully notice, and you deserve to feel deeply proud of the person stepping into this new year.</p>
+
+            <p>For 2027, my wish for you is simple and boundless. May this year be gentle with your spirit and generous with your joy. May it bring clarity where there was doubt, peace where there was exhaustion, and moments of laughter so genuine that they become your favorite memories. Never dim your light to fit into smaller spaces, and never stop chasing the dreams that make your heart feel alive.</p>
+
+            <p class="letter-highlight">And in the spirit of leaving nothing unspoken as the year turns, I still love you.</p>
+
+            <p>Not as a plea to rewrite the past, and not as a weight placed upon your future. It is simply the quiet, steady truth of how I feel. A love rooted in gratitude for every moment we shared, respect for the journey you are on, and a sincere desire to see you thrive, whether from close by or from a distance.</p>
+
+            <p>Thank you for the memories, the lessons, and the undeniable warmth you brought into my life. Some people leave an imprint that time doesn&rsquo;t fade, and you will always be one of them.</p>
+
+            <p>Keep blooming. The best chapters of your story are still waiting to be written.</p>
+
+            <p class="letter-from" id="letterFromDisplay">Always rooting for you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soft Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

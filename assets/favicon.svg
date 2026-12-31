@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF9FB" />
+      <stop offset="100%" stop-color="#FCE2EC" />
+    </radialGradient>
+    <linearGradient id="petal" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2F6" />
+      <stop offset="55%" stop-color="#F7B8CE" />
+      <stop offset="100%" stop-color="#DF7DA1" />
+    </linearGradient>
+    <radialGradient id="core" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFF7FA" />
+      <stop offset="65%" stop-color="#F8C6D8" />
+      <stop offset="100%" stop-color="#DA739A" />
+    </radialGradient>
+  </defs>
+
+  <!-- Soft blush circle -->
+  <circle cx="32" cy="32" r="30" fill="url(#bg)" stroke="#F2B9CC" stroke-width="2" />
+
+  <!-- Subtle sage leaves -->
+  <path d="M18 47 C13 40, 15 33, 24 35 C23 42, 22 46, 18 47 Z" fill="#95B09C" />
+  <path d="M46 47 C51 40, 49 33, 40 35 C41 42, 42 46, 46 47 Z" fill="#88A590" />
+
+  <!-- Tiny baby's breath buds -->
+  <circle cx="14" cy="24" r="3" fill="#FFFFFF" stroke="#EABBD0" stroke-width="1" />
+  <circle cx="50" cy="23" r="3" fill="#FFFFFF" stroke="#EABBD0" stroke-width="1" />
+  <circle cx="48" cy="16" r="2.2" fill="#FFF4F8" stroke="#EABBD0" stroke-width="0.9" />
+  <circle cx="17" cy="16" r="2.2" fill="#FFF4F8" stroke="#EABBD0" stroke-width="0.9" />
+
+  <!-- 5 cupped pink peony rose petals -->
+  <g transform="translate(32 32)">
+    <ellipse cx="0" cy="-12" rx="11" ry="12" fill="url(#petal)" stroke="#E397B3" stroke-width="0.9" />
+    <ellipse cx="11.5" cy="-3.5" rx="11" ry="12" transform="rotate(72 11.5 -3.5)" fill="url(#petal)" stroke="#E397B3" stroke-width="0.9" />
+    <ellipse cx="7" cy="10" rx="11" ry="12" transform="rotate(144 7 10)" fill="url(#petal)" stroke="#E397B3" stroke-width="0.9" />
+    <ellipse cx="-7" cy="10" rx="11" ry="12" transform="rotate(216 -7 10)" fill="url(#petal)" stroke="#E397B3" stroke-width="0.9" />
+    <ellipse cx="-11.5" cy="-3.5" rx="11" ry="12" transform="rotate(288 -11.5 -3.5)" fill="url(#petal)" stroke="#E397B3" stroke-width="0.9" />
+
+    <!-- Curled peony rosette center -->
+    <circle cx="0" cy="0" r="10.5" fill="url(#core)" stroke="#D97E9F" stroke-width="1" />
+    <path d="M-6 0 C-6 -6.5, 6 -6.5, 6 0 C6 5, -4.5 5.2, -4.5 0.5 C-4.5 -3, 3.5 -3, 3.5 0.5" fill="none" stroke="#C95985" stroke-width="1.8" stroke-linecap="round" />
+  </g>
+</svg>
