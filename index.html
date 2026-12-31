@@ -35,8 +35,56 @@
   <!-- Ambient Floating Petals Layer -->
   <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
 
+  <!-- Opening Reveal Screen ("Here's a gift for you") -->
+  <section class="opening-screen" id="openingScreen" aria-label="Gift opening screen">
+    <div class="opening-card">
+      <button type="button" class="gift-icon-trigger" id="openingBoxTrigger" aria-label="Open your gift">
+        <span class="gift-box-halo" aria-hidden="true"></span>
+        <svg class="gift-box-svg" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">
+          <defs>
+            <linearGradient id="giftBoxBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE6EF" />
+              <stop offset="100%" stop-color="#F6C2D4" />
+            </linearGradient>
+            <linearGradient id="giftBoxLid" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF2F7" />
+              <stop offset="100%" stop-color="#F9CEDD" />
+            </linearGradient>
+            <linearGradient id="giftRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF3B9D" />
+              <stop offset="100%" stop-color="#D81F7A" />
+            </linearGradient>
+          </defs>
+          <!-- Soft sparkles -->
+          <path fill="#E8B872" d="M20 26 L22 31 L27 33 L22 35 L20 40 L18 35 L13 33 L18 31 Z" />
+          <path fill="#F27BB1" d="M98 22 L99.5 26 L103.5 27.5 L99.5 29 L98 33 L96.5 29 L92.5 27.5 L96.5 26 Z" />
+          <!-- Ribbon Bow Loops -->
+          <path d="M60 44 C46 24, 28 32, 38 45 C44 51, 55 48, 60 45 Z" fill="url(#giftRibbon)" />
+          <path d="M60 44 C74 24, 92 32, 82 45 C76 51, 65 48, 60 45 Z" fill="url(#giftRibbon)" />
+          <!-- Gift Box Base -->
+          <rect x="26" y="58" width="68" height="44" rx="10" fill="url(#giftBoxBody)" stroke="#E6A6BC" stroke-width="1.5" />
+          <!-- Gift Box Lid -->
+          <rect x="21" y="43" width="78" height="18" rx="7" fill="url(#giftBoxLid)" stroke="#E6A6BC" stroke-width="1.5" />
+          <!-- Vertical Satin Ribbon -->
+          <rect x="53" y="43" width="14" height="59" rx="3" fill="url(#giftRibbon)" />
+          <!-- Center Bow Knot -->
+          <circle cx="60" cy="45" r="7" fill="#C91B70" stroke="#FFD2E4" stroke-width="1.5" />
+        </svg>
+      </button>
+
+      <p class="opening-eyebrow">Happy New Year, 2027</p>
+      <h1 class="opening-title">Here&rsquo;s a gift for you</h1>
+      <p class="opening-subtitle">A quiet digital keepsake waiting inside.</p>
+
+      <button type="button" class="opening-cta" id="openGiftBtn">
+        <span>Open Your Gift</span>
+        <span aria-hidden="true">&hearts;</span>
+      </button>
+    </div>
+  </section>
+
   <!-- Main Single-Screen Cute Gift Stage -->
-  <main class="gift-stage">
+  <main class="gift-stage is-hidden-behind" id="giftStage">
     <header class="gift-header">
       <h1 class="gift-title" id="giftTitle">Happy New Year, 2027</h1>
       <p class="gift-subtitle" id="giftSubtitle">A quiet bouquet to welcome a gentle, bright year ahead.</p>
@@ -57,7 +105,7 @@
   </main>
 
   <!-- Floating Bottom-Right Action Dock (Music, Heart & Glowing Envelope Pop-Up) -->
-  <div class="floating-dock" aria-label="Gift actions">
+  <div class="floating-dock is-hidden-behind" id="floatingDock" aria-label="Gift actions">
     <button type="button" class="dock-btn dock-music" id="dockMusicBtn" aria-label="Play background music" aria-pressed="false" title="Play / Pause music">
       <svg class="music-note-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M9 18V5l12-2v13"></path>

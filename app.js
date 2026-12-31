@@ -25,6 +25,12 @@
   let whisperIdx = 0;
 
   /* ---------- DOM References ---------- */
+  const openingScreen = document.getElementById('openingScreen');
+  const openGiftBtn = document.getElementById('openGiftBtn');
+  const openingBoxTrigger = document.getElementById('openingBoxTrigger');
+  const giftStage = document.getElementById('giftStage');
+  const floatingDock = document.getElementById('floatingDock');
+
   const petalsLayer = document.getElementById('petalsLayer');
   const giftBouquetSvg = document.getElementById('giftBouquetSvg');
   const whisperBubble = document.getElementById('whisperBubble');
@@ -639,6 +645,30 @@
     return { start, toggle, autoStartOnFirstGesture };
   })();
 
+  /* ---------- Opening Gift Reveal ---------- */
+  function revealGift(e) {
+    if (!openingScreen || openingScreen.classList.contains('is-leaving')) return;
+    openingScreen.classList.add('is-leaving');
+    giftStage.classList.remove('is-hidden-behind');
+    floatingDock.classList.remove('is-hidden-behind');
+
+    // Burst hearts & sprinkle petals right as the gift opens
+    const cx = e && e.clientX ? e.clientX : window.innerWidth / 2;
+    const cy = e && e.clientY ? e.clientY : window.innerHeight / 2;
+    spawnHeartBurstAt(cx, cy, 10);
+    showerPetals(22);
+
+    // Start the gentle piano & music-box melody cleanly on user gesture
+    MusicPlayer.start(true);
+
+    setTimeout(() => {
+      openingScreen.hidden = true;
+    }, 660);
+  }
+
+  openGiftBtn.addEventListener('click', revealGift);
+  openingBoxTrigger.addEventListener('click', revealGift);
+
   /* ---------- Event Listeners ---------- */
   // Music toggle button & gentle auto-start on first interaction if browser blocks autoplay
   dockMusicBtn.addEventListener('click', (e) => {
@@ -690,7 +720,6 @@
 
   /* ---------- Init ---------- */
   renderGiftBouquet();
-  showerPetals(16);
+  showerPetals(14);
   setInterval(() => spawnFlowerSprinkle(false), 620);
-  MusicPlayer.start(true);
 })();
